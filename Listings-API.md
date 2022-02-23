@@ -97,3 +97,79 @@ print(response.json())
 * **Notes:**
 
 Hidden listings or listings on hidden products won't be returned.
+
+**Add or update a user listing**
+----
+
+* **URL**
+
+  /api/listing/add-or-update
+
+* **Method:**
+  
+  `POST`
+  
+*  **JSON Body**
+
+```
+{
+  "ApiKey":"<required>",
+  "ProductId":"<same as the product page decoded URL, e.g. weiss-schwarz/jp/STG/S60-T10SPSP>",
+  "CashAmount":{
+    "amount":200000,
+    "currencyCode":"USD"
+  },
+  "Id":"<optional, ID of the listing to update",
+  "MaxQuantity":2,
+  "Condition":"TcgNearMint",
+  "Comments":"For testing purposes only",
+  "Metadata":"{ \"cardFrontImageUrls\": [\"https://foo/bar/123.png\"], \"cardBackImageUrls\": [\"https://foo/bar/456.png\"] }"
+}
+```
+
+* **Success Response:**
+  
+  * **Code:** 200 <br />
+    **Content:** JSON
+```
+{
+  "id":"f730f614-cc53-4678-05fa-08d9f25edc88",
+  "name":"“美しき天才少女”牧瀬 紅莉栖 (NM)",
+  "productId":"weiss-schwarz/jp/STG/S60-T10SPSP",
+  "condition":"TcgNearMint",
+  "comments":"For testing purposes only",
+  "cashAmount":{
+    "amount":200000,
+    "currencyCode":"USD"
+  },
+  "maxQuantity":2,
+  "metadata":"{ \"cardFrontImageUrls\": [\"https://foo/bar/123.png\"], \"cardBackImageUrls\": [\"https://foo/bar/456.png\"] }"
+}
+```
+ 
+* **Error Response:**
+
+  <_Most endpoints will have many ways they can fail. From unauthorized access, to wrongful parameters etc. All of those should be liste d here. It might seem repetitive, but it helps prevent assumptions from being made where they should be._>
+
+  * **Code:** 401 Unauthorized <br />
+
+  OR
+
+  * **Code:** 500 Internal error <br />
+
+* **Sample Call:**
+
+```Python
+import requests
+
+response = requests.post(
+  'https://tcg.ephemerabrokers.com/api/listing/add-or-update', 
+  data={'apiKey': '<Secret API key>', 'page': 0})
+print(response.json())
+```
+
+* **Notes:**
+
+Cash amounts are expected to be in the minor currency unit. For example, enter 7034 for €70.34.
+
+Currency codes are ISO 4217 formatted.
