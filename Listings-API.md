@@ -1,5 +1,3 @@
-# Listings API
-
 **Get own user listings**
 ----
   _Fetch the listings of the authenticated user._
