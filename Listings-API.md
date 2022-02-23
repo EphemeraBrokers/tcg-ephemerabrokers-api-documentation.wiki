@@ -159,8 +159,8 @@ Hidden listings or listings on hidden products won't be returned.
 import requests
 
 payload=payload = {
-  "ApiKey": "<required>",
-  "ProductId": "<same as the product page decoded URL, e.g. weiss-schwarz/jp/STG/S60-T10SPSP>",
+  "ApiKey": "<Secret API key>",
+  "ProductId": "weiss-schwarz/jp/STG/S60-T10SPSP>",
   "CashAmount": {
     "amount": 200000,
     "currencyCode": "USD"
