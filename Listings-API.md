@@ -87,6 +87,16 @@
 
 * **Sample Call:**
 
+```JavaScript
+fetch('https://tcg.ephemerabrokers.com/api/listings', {
+  method: 'POST',
+  body: new URLSearchParams({
+    'apiKey': '<Secret API key>',
+    'page': 0
+  })
+});
+```
+
 * **Notes:**
 
 Hidden listings or listings on hidden products won't be returned.
