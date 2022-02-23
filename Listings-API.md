@@ -181,3 +181,17 @@ print(response.json())
 Cash amounts are expected to be in the minor currency unit. For example, enter 7034 for €70.34.
 
 Currency codes are ISO 4217 formatted.
+
+Metadata is a JSON serialized string.
+
+Condition can either be `TcgMint`,  `TcgNearMint`,  `TcgLightPlayed`, `TcgModeratelyPlayed`, `TcgHeavyPlayed`, `TcgGraded`. For the `TcgGraded` condition, the metadata should also include the grading company grade. For instance:
+```
+"grade":{
+  "beckett":{
+    "certificateNumber":"123456",
+    "grade":"BGS_9_5"
+  }
+}
+```
+
+Keep in mind that the metadata has to be a JSON serialized string.
