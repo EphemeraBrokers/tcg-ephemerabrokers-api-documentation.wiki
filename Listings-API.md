@@ -23,7 +23,8 @@
 * **Success Response:**
   
   * **Code:** 200 <br />
-    **Content:** JSON
+    **Content:** JSON object with the user listings.
+
 ```
 {
   "sections":[
@@ -128,7 +129,8 @@ Hidden listings or listings on hidden products won't be returned.
 * **Success Response:**
   
   * **Code:** 200 <br />
-    **Content:** JSON
+    **Content:** JSON object with the newly added or updated listing data.
+
 ```
 {
   "id":"f730f614-cc53-4678-05fa-08d9f25edc88",
