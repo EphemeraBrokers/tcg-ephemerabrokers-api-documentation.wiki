@@ -87,14 +87,13 @@
 
 * **Sample Call:**
 
-```JavaScript
-fetch('https://tcg.ephemerabrokers.com/api/listings', {
-  method: 'POST',
-  body: new URLSearchParams({
-    'apiKey': '<Secret API key>',
-    'page': 0
-  })
-});
+```Python
+import requests
+
+response = requests.post(
+  'https://tcg.ephemerabrokers.com/api/listings', 
+  data={'apiKey': '<Secret API key>', 'page': 0})
+print(response.json())
 ```
 
 * **Notes:**
