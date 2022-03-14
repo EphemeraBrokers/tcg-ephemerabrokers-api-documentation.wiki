@@ -183,3 +183,92 @@ Orders are returned from the most recent to the oldest one.
 
 Only the orders not yet delivered are returned.
 
+**Get information about an order**
+----
+
+* **URL**
+
+  /api/order
+
+* **Method:**
+  
+  `POST`
+  
+*  **URL Params**
+
+   **Required:**
+ 
+   `orderId=[uuid]`
+
+   **Optional:**
+ 
+   `apiKey=[string]`
+
+* **Success Response:**
+  
+  * **Code:** 200 <br />
+    **Content:** JSON object with the order information.
+
+```
+{
+  "merchantId":"898cdcde-cb07-4d35-a0a8-d9eb78fd6e70",
+  "storeName":"Test",
+  "items":[
+    {
+      "listingId":"fdd93318-5d65-40a1-a4fd-08d9f72c30ab",
+      "name":"Loving Sacrifice, Maple (MT)",
+      "quantity":1,
+      "cashAmount":{
+        "amount":71000,
+        "currencyCode":"EUR"
+      },
+      "url":"/weiss-schwarz/BFR-S78-3890157265/BFR-S78-E002SECSEC",
+      "imageUrl":"https://i.ibb.co/28wfSFP/f095eda85bd8.jpg",
+      "imageUrls":[
+        "https://i.ibb.co/28wfSFP/f095eda85bd8.jpg",
+        "https://i.ibb.co/wMK4WdZ/14f1d739063c.jpg"
+      ],
+      "description":""
+    }
+  ],
+  "billingAddress":null,
+  "shippingAddress":null,
+  "phoneNumber":null,
+  "cashAmount":{
+    "amount":71000,
+    "currencyCode":"EUR"
+  },
+  "trackingInformation":null,
+  "shipmentDetails":null,
+  "createdAt":"2022-03-11T23:01:34Z",
+  "orderId":"1cbb5222-964e-4d2e-0a80-08da03b3239a",
+  "allowCryptoPayments":false
+}
+```
+ 
+* **Error Response:**
+
+  * **Code:** 401 Unauthorized <br />
+
+  OR
+
+  * **Code:** 404 Not found <br />
+
+  OR
+
+  * **Code:** 500 Internal error <br />
+
+* **Sample Call:**
+
+```Python
+import requests
+
+response = requests.post(
+  'https://tcg.ephemerabrokers.com/api/order', 
+  data={'apiKey': '<Secret API key>', 'orderId': 0})
+print(response.json())
+```
+
+* **Notes:**
+
+Shipping details are only returned when the API key of the buyer or user is used.
