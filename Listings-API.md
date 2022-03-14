@@ -70,7 +70,8 @@
       "productUrl":"/weiss-schwarz/BFR-S78-3890157265/BFR-S78-E002SECSEC",
       "imageUrl":"weiss-schwarz/BFR-S78-3890157265/2bf9474c8f4ac6238c0417c25ef3a6ecf09ac790.png"
     }
-  ]
+  ],
+  "storeName": "My Test Store"
 }
 ```
  
@@ -256,3 +257,53 @@ print(response.json())
 * **Notes:**
 
 You can only delete your own listings.
+
+**Get store listings**
+----
+  _Fetch the listings of a store._
+
+* **URL**
+
+  /api/listings/store
+
+* **Method:**
+  
+  `POST`
+  
+*  **URL Params**
+
+   **Required:**
+ 
+   `id=[uuid]` The ID of the merchant.
+
+   **Optional:**
+ 
+   `page=[uint]` Up to 500 listings per page are returned.
+
+* **Success Response:**
+  
+  * **Code:** 200 <br />
+    **Content:** JSON object with the store listings. Same as for the `/listings/me` endpoint.
+ 
+* **Error Response:**
+
+  * **Code:** 401 Unauthorized <br />
+
+  OR
+
+  * **Code:** 404 Not found <br />
+
+  OR
+
+  * **Code:** 500 Internal error <br />
+
+* **Sample Call:**
+
+```Python
+import requests
+
+response = requests.post(
+  'https://tcg.ephemerabrokers.com/api/listings/store', 
+  data={'id': '<Merchant ID>', 'page': 0})
+print(response.json())
+```
