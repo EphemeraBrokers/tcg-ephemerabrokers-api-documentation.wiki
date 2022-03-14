@@ -80,6 +80,10 @@
 
   OR
 
+  * **Code:** 404 Not found <br />
+
+  OR
+
   * **Code:** 500 Internal error <br />
 
 * **Sample Call:**
@@ -158,9 +162,10 @@ Hidden listings or listings on hidden products won't be returned.
 * **Sample Call:**
 
 ```Python
+import json
 import requests
 
-payload=payload = {
+payload = {
   "ApiKey": "<Secret API key>",
   "ProductId": "weiss-schwarz/jp/STG/S60-T10SPSP>",
   "CashAmount": {
@@ -174,7 +179,7 @@ payload=payload = {
   "Metadata": "{ \"cardFrontImageUrls\": [\"https://foo/bar/123.png\"], \"cardBackImageUrls\": [\"https://foo/bar/456.png\"] }"
 }
 
-response = requests.post('https://tcg.ephemerabrokers.com/api/listing/add-or-update', payload)
+response = requests.post('https://tcg.ephemerabrokers.com/api/listing/add-or-update', json.dumps(payload))
 print(response.json())
 ```
 
@@ -199,3 +204,55 @@ Condition can either be `TcgMint`,  `TcgNearMint`,  `TcgLightPlayed`, `TcgModera
 Keep in mind that the metadata has to be a JSON serialized string.
 
 Card listings must include image URLs for both the front and back of the card if its value is above 20 USD, 15 EUR or 15 GBP.
+
+You can only edit your own listings.
+
+**Delete a user listing**
+----
+
+* **URL**
+
+  /api/listing/delete
+
+* **Method:**
+  
+  `POST`
+  
+*  **URL Params**
+
+   **Required:**
+ 
+   `apiKey=[string]`
+
+   `listingId=[uuid]`
+
+* **Success Response:**
+  
+  * **Code:** 200 <br />    
+ 
+* **Error Response:**
+
+  * **Code:** 401 Unauthorized <br />
+
+  OR
+
+  * **Code:** 404 Not found <br />
+
+  OR
+
+  * **Code:** 500 Internal error <br />
+
+* **Sample Call:**
+
+```Python
+import requests
+
+response = requests.post(
+  'https://tcg.ephemerabrokers.com/api/delete', 
+  data={'apiKey': '<Secret API key>', 'listingId': '<ID of the listing to delete>'})
+print(response.json())
+```
+
+* **Notes:**
+
+You can only delete your own listings.
