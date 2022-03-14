@@ -1,4 +1,4 @@
-The [TCG Ephemera Brokers](https://tcg.ephemerabrokers.com/) API allows you to programmatically add and update product listings, list orders to fulfil, access pricing and card data, and other future features.
+The [TCG Ephemera Brokers](https://tcg.ephemerabrokers.com/) API allows you to programmatically add and update product listings, list orders to fulfill, access pricing and card data, and other future features.
 
 All the API calls require a user API key, which you will find on your [profile page](https://tcg.ephemerabrokers.com/profile).
 
