@@ -197,3 +197,5 @@ Condition can either be `TcgMint`,  `TcgNearMint`,  `TcgLightPlayed`, `TcgModera
 ```
 
 Keep in mind that the metadata has to be a JSON serialized string.
+
+Card listings must include image URLs for both the front and back of the card if its value is above 20 USD, 15 EUR or 15 GBP.
