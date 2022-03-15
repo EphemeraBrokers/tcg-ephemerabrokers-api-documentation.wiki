@@ -158,6 +158,10 @@ Hidden listings or listings on hidden products won't be returned.
 
   OR
 
+  * **Code:** 404 Not found <br />
+
+  OR
+
   * **Code:** 500 Internal error <br />
 
 * **Sample Call:**
