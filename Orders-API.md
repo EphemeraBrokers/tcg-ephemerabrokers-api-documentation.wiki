@@ -183,6 +183,71 @@ Orders are returned from the most recent to the oldest one.
 
 Only the orders not yet delivered are returned.
 
+**Update an order shipment details**
+----
+
+* **URL**
+
+  /api/order/update-shipment-details
+
+* **Method:**
+  
+  `POST`
+  
+*  **JSON Body**
+
+```
+{
+  "ApiKey":"<required>",
+  "OrderId":"<required>",
+  "ShipmentDetails":"<optional string, 1000 characters maximum>",
+  "TrackingInformation":[
+    {
+      "Carrier":"<string, 50 characters maximum>",
+      "TrackingNumber":"<string, 128 characters maximum>"
+    },
+    ... (10 tracking numbers maximum)
+  ]
+}
+```
+
+* **Success Response:**
+  
+  * **Code:** 200 <br />
+ 
+* **Error Response:**
+
+  * **Code:** 401 Unauthorized <br />
+
+  OR
+
+  * **Code:** 404 Not found <br />
+
+  OR
+
+  * **Code:** 500 Internal error <br />
+
+* **Sample Call:**
+
+```Python
+import json
+import requests
+
+payload = {
+  "ApiKey": "<Secret API key>",
+  "OrderId": "<uuid>",
+  "TrackingInformation": [
+    {
+      "Carrier":"UPS",
+      "TrackingNumber":"EZ4000000004"
+    }
+  ]
+}
+
+response = requests.post('https://tcg.ephemerabrokers.com/api/order/update-shipment-details', json.dumps(payload))
+print(response.json())
+```
+
 **Get information about an order**
 ----
 
@@ -271,4 +336,4 @@ print(response.json())
 
 * **Notes:**
 
-Shipping details are only returned when the API key of the buyer or user is used.
+Shipping details are only returned when the API key of the buyer or seller is used.
